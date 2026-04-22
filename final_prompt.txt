@@ -1,0 +1,48 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: more-itertools/more-itertools
+- Local repo: /tmp/bugbash_gen-case__more-itertools__higher-order-derivative__logic-algorithm__29bdf92f_goldeneye_g1qj8ign/repo  (read & edit files here)
+- Docker container: bugbash-8123124e  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Polynomial derivative returning extra trailing values after upgrade
+
+Hi, I just upgraded to the latest version and I'm running into something weird with polynomial derivatives. I have a small script that computes derivatives as part of a curve fitting pipeline, and after the update all my results are off.
+
+Basically when I compute the derivative of a polynomial, the result seems to have an extra element tacked on at the end that shouldn't be there. The derivative of a cubic should give me a quadratic (3 coefficients), but I'm getting 4 coefficients back. Same thing with simpler polynomials — a linear polynomial's derivative should be a single constant, but I'm getting two values.
+
+This is causing issues downstream in my application because I compare coefficient list lengths to determine polynomial degree, and now everything is one degree higher than expected. My numerical solver is also producing garbage because the extra value is throwing off evaluations.
+
+I'm on Python 3.12 on Ubuntu 22.04. I haven't changed anything else in my environment recently, just updated more-itertools. I wonder if maybe something changed with how the math operations work in a newer Python version? Or maybe there's some floating point edge case that got introduced?
+
+This is blocking my deployment so any help would be appreciated. Thanks!
+
+## Setup (if needed)
+```bash
+docker exec bugbash-8123124e bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__more-itertools__higher-order-derivative__logic-algorithm__29bdf92f_goldeneye_g1qj8ign/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-8123124e bash -c "cd /repo && python3 -m pytest tests/test_recipes.py::PolynomialDerivativeTests::test_basic -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__more-itertools__higher-order-derivative__logic-algorithm__29bdf92f_goldeneye_g1qj8ign/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__more-itertools__higher-order-derivative__logic-algorithm__29bdf92f_goldeneye_g1qj8ign/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-8123124e bash -c "cd /repo && python3 -m pytest tests/test_recipes.py::PolynomialDerivativeTests::test_basic -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__more-itertools__higher-order-derivative__logic-algorithm__29bdf92f_goldeneye_g1qj8ign/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
