@@ -1137,8 +1137,8 @@ def sum_of_squares(iterable):
 def _single_derivative(coefficients):
     """Compute a single derivative step of polynomial coefficients."""
     n = len(coefficients)
-    powers = reversed(range(n))
-    return list(map(mul, coefficients, powers))
+    powers = reversed(range(1, n))
+    return list(map(mul, coefficients[:-1], powers))
 
 
 def polynomial_derivative(coefficients, order=1):
@@ -1174,7 +1174,7 @@ def polynomial_derivative(coefficients, order=1):
     result = list(coefficients)
     for _ in range(order):
         if len(result) <= 1:
-            return [type(result[0])(0)] if result else []
+            return []
         result = _single_derivative(result)
     return result
 
